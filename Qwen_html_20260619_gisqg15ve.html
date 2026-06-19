@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Мои Смены</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            /* Marin Kitagawa (Pink) - Default */
+            --bg-primary: #fff0f5;
+            --bg-secondary: #ffe4ec;
+            --bg-card: #ffffff;
+            --text-primary: #5a3a4a;
+            --text-secondary: #9b7a8a;
+            --accent: #ff6b9d;
+            --accent-dark: #ff4785;
+            --accent-light: #ffb3c6;
+            --shadow: rgba(255, 107, 157, 0.2);
+            --border: #ffd1dc;
+            --input-bg: #fff5f8;
+            --success: #ff6b9d;
+            --income: #ff85a8;
+            --shift: #ff6b9d;
+            --character-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="%23ffb3c6"/><path d="M30 40 Q50 30 70 40 L75 70 Q50 80 25 70 Z" fill="%23ff6b9d"/></svg>');
+        }
+
+        [data-theme="shinobu"] {
+            /* Shinobu Kocho (Light Purple) */
+            --bg-primary: #f5f0ff;
+            --bg-secondary: #ebe5ff;
+            --bg-card: #ffffff;
+            --text-primary: #4a3a5a;
+            --text-secondary: #7a6a9b;
+            --accent: #9b7fff;
+            --accent-dark: #7f5fff;
+            --accent-light: #c4b5fd;
+            --shadow: rgba(155, 127, 255, 0.2);
+            --border: #d4c5ff;
+            --input-bg: #f8f5ff;
+            --success: #9b7fff;
+            --income: #a78bfa;
+            --shift: #9b7fff;
+            --character-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="%23c4b5fd"/><path d="M30 40 Q50 30 70 40 L75 70 Q50 80 25 70 Z" fill="%239b7fff"/></svg>');
+        }
+
+        [data-theme="rei"] {
+            /* Ayanami Rei (Blue) */
+            --bg-primary: #f0f8ff;
+            --bg-secondary: #e6f3ff;
+            --bg-card: #ffffff;
+            --text-primary: #2a3a5a;
+            --text-secondary: #5a7a9b;
+            --accent: #4a90e2;
+            --accent-dark: #357abd;
+            --accent-light: #a8d4f7;
+            --shadow: rgba(74, 144, 226, 0.2);
+            --border: #b8d4f0;
+            --input-bg: #f5faff;
+            --success: #4a90e2;
+            --income: #6ba3e8;
+            --shift: #4a90e2;
+            --character-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="%23a8d4f7"/><path d="M30 40 Q50 30 70 40 L75 70 Q50 80 25 70 Z" fill="%234a90e2"/></svg>');
+        }
+
+        [data-theme="flora"] {
+            /* Flora Winx (Light Green with Pink) */
+            --bg-primary: #f0fff5;
+            --bg-secondary: #e6ffe9;
+            --bg-card: #ffffff;
+            --text-primary: #2a5a3a;
+            --text-secondary: #5a9b7a;
+            --accent: #5fd49d;
+            --accent-dark: #4bc48d;
+            --accent-light: #a8e8c8;
+            --accent-pink: #ff85a8;
+            --shadow: rgba(95, 212, 157, 0.2);
+            --border: #b8e8c8;
+            --input-bg: #f5fff8;
+            --success: #5fd49d;
+            --income: #7dddb0;
+            --shift: #5fd49d;
+            --character-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="%23a8e8c8"/><path d="M30 40 Q50 30 70 40 L75 70 Q50 80 25 70 Z" fill="%235fd49d"/><circle cx="70" cy="35" r="8" fill="%23ff85a8"/></svg>');
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding-bottom: 80px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-card);
+            padding: 16px 20px;
+            box-shadow: 0 2px 10px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            background: var(--bg-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .icon-btn:active {
+            transform: scale(0.9);
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Main Content */
+        .content {
+            display: none;
+            padding: 16px;
+            animation: fadeIn 0.4s;
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Calendar View */
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            background: var(--bg-card);
+            padding: 16px;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px var(--shadow);
+        }
+
+        .calendar-nav {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .calendar-nav:active {
+            transform: scale(0.95);
+        }
+
+        .calendar-title {
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: capitalize;
+            color: var(--text-primary);
+        }
+
+        .calendar-grid {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 2px 12px var(--shadow);
+        }
+
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+
+        .weekday {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            padding: 8px 0;
+        }
+
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .day {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            min-height: 45px;
+            background: var(--bg-primary);
+        }
+
+        .day:not(.empty):hover {
+            background: var(--bg-secondary);
+            transform: scale(1.05);
+        }
+
+        .day.today {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+        }
+
+        .day.has-shift {
+            background: var(--accent-light);
+            color: var(--text-primary);
+        }
+
+        .day.has-shift.today {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+        }
+
+        .day.has-comment::after {
+            content: '';
+            position: absolute;
+            bottom: 3px;
+            width: 4px;
+            height: 4px;
+            background: var(--accent-pink, var(--accent));
+            border-radius: 50%;
+        }
+
+        .day .day-number {
+            margin-bottom: 2px;
+        }
+
+        .day .shift-indicator {
+            font-size: 8px;
+            background: var(--accent);
+            color: white;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-size: 9px;
+        }
+
+        .day.empty {
+            cursor: default;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 2px 12px var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .stat-card:active {
+            transform: scale(0.98);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-card.income .stat-value {
+            color: var(--income);
+        }
+
+        /* Shift List */
+        .shift-list {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 2px 12px var(--shadow);
+        }
+
+        .shift-list-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-primary);
+        }
+
+        .shift-item {
+            display: flex;
+            align-items: center;
+            padding: 14px;
+            background: var(--input-bg);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--shift);
+            transition: all 0.2s;
+        }
+
+        .shift-item:active {
+            transform: scale(0.98);
+        }
+
+        .shift-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .shift-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 18px;
+        }
+
+        .shift-time {
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .shift-details {
+            flex: 1;
+        }
+
+        .shift-date {
+            font-size: 12px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .shift-pay {
+            font-weight: 700;
+            color: var(--income);
+            font-size: 16px;
+        }
+
+        .shift-comment {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            font-style: italic;
+        }
+
+        /* Income Section */
+        .income-summary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            border-radius: 20px;
+            padding: 24px;
+            color: white;
+            margin-bottom: 16px;
+            text-align: center;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .income-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .income-amount {
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+        .income-period {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+
+        .income-details {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 2px 12px var(--shadow);
+        }
+
+        .income-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .income-row:last-child {
+            border-bottom: none;
+        }
+
+        .income-row-label {
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .income-row-value {
+            font-weight: 600;
+        }
+
+        /* Profile/Themes */
+        .profile-header {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            border-radius: 20px;
+            padding: 32px 24px;
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .profile-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .profile-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .themes-section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 12px var(--shadow);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-primary);
+        }
+
+        .themes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .theme-card {
+            border-radius: 14px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60%;
+            opacity: 0.2;
+        }
+
+        .theme-card.active {
+            border-color: var(--accent);
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        .theme-card:active {
+            transform: scale(0.98);
+        }
+
+        .theme-card.marin {
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4ec 100%);
+        }
+
+        .theme-card.marin::before {
+            background: #ff6b9d;
+        }
+
+        .theme-card.shinobu {
+            background: linear-gradient(135deg, #f5f0ff 0%, #ebe5ff 100%);
+        }
+
+        .theme-card.shinobu::before {
+            background: #9b7fff;
+        }
+
+        .theme-card.rei {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
+        }
+
+        .theme-card.rei::before {
+            background: #4a90e2;
+        }
+
+        .theme-card.flora {
+            background: linear-gradient(135deg, #f0fff5 0%, #e6ffe9 100%);
+        }
+
+        .theme-card.flora::before {
+            background: #5fd49d;
+        }
+
+        .theme-character {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .theme-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .theme-desc {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        /* Fixed Shifts */
+        .fixed-shifts-section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 12px var(--shadow);
+            margin-bottom: 16px;
+        }
+
+        .fixed-shift-item {
+            display: flex;
+            align-items: center;
+            padding: 14px;
+            background: var(--input-bg);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .fixed-shift-item:active {
+            transform: scale(0.98);
+        }
+
+        .fixed-shift-item.active {
+            border-color: var(--accent);
+            background: var(--bg-secondary);
+        }
+
+        .fixed-shift-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 20px;
+        }
+
+        .fixed-shift-info {
+            flex: 1;
+        }
+
+        .fixed-shift-name {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .fixed-shift-time {
+            font-size: 12px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .fixed-shift-pay {
+            font-weight: 700;
+            color: var(--income);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 200;
+            align-items: flex-end;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: 24px 24px 0 0;
+            width: 100%;
+            max-width: 480px;
+            padding: 24px;
+            animation: slideUp 0.3s;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: var(--bg-primary);
+            color: var(--accent);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            background: var(--input-bg);
+            color: var(--text-primary);
+            font-size: 16px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--shadow);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.2s;
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 14px;
+            background: var(--bg-primary);
+            color: var(--accent);
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:active {
+            background: var(--bg-secondary);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            box-shadow: 0 -2px 10px var(--shadow);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            z-index: 100;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-secondary);
+        }
+
+        .nav-item.active {
+            color: var(--accent);
+        }
+
+        .nav-item:active {
+            transform: scale(0.95);
+        }
+
+        .nav-icon {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* FAB */
+        .fab {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 90;
+            transition: all 0.2s;
+        }
+
+        .fab:active {
+            transform: scale(0.95) rotate(90deg);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-text {
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 8px 30px var(--shadow);
+            transition: transform 0.3s;
+            z-index: 300;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Comment Badge */
+        .comment-badge {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 6px;
+            height: 6px;
+            background: var(--accent-pink, var(--accent));
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1><i class="fas fa-calendar-alt"></i> Мои Смены</h1>
+        <div class="header-actions">
+            <button class="icon-btn" onclick="openFixedShifts()" title="Фиксированные смены">
+                <i class="fas fa-repeat"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Calendar Tab -->
+    <div class="content active" id="tab-calendar">
+        <div class="calendar-header">
+            <button class="calendar-nav" onclick="changeMonth(-1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="calendar-title" id="calendar-title">Июнь 2026</div>
+            <button class="calendar-nav" onclick="changeMonth(1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label"><i class="fas fa-briefcase"></i> Смен</div>
+                <div class="stat-value" id="month-shifts">0</div>
+            </div>
+            <div class="stat-card income">
+                <div class="stat-label"><i class="fas fa-wallet"></i> Заработок</div>
+                <div class="stat-value" id="month-income">0₽</div>
+            </div>
+        </div>
+
+        <div class="calendar-grid">
+            <div class="calendar-weekdays">
+                <div class="weekday">Пн</div>
+                <div class="weekday">Вт</div>
+                <div class="weekday">Ср</div>
+                <div class="weekday">Чт</div>
+                <div class="weekday">Пт</div>
+                <div class="weekday">Сб</div>
+                <div class="weekday">Вс</div>
+            </div>
+            <div class="calendar-days" id="calendar-days"></div>
+        </div>
+
+        <div class="shift-list" style="margin-top: 16px;">
+            <div class="shift-list-title">
+                <i class="fas fa-clock"></i> Ближайшие смены
+            </div>
+            <div id="upcoming-shifts"></div>
+        </div>
+    </div>
+
+    <!-- Income Tab -->
+    <div class="content" id="tab-income">
+        <div class="income-summary">
+            <div class="income-label"><i class="fas fa-coins"></i> Общий заработок</div>
+            <div class="income-amount" id="total-income">0₽</div>
+            <div class="income-period">за все время</div>
+        </div>
+
+        <div class="income-details">
+            <div class="income-row">
+                <span class="income-row-label"><i class="fas fa-calendar-check"></i> Этот месяц</span>
+                <span class="income-row-value" id="current-month-income">0₽</span>
+            </div>
+            <div class="income-row">
+                <span class="income-row-label"><i class="fas fa-calendar"></i> Прошлый месяц</span>
+                <span class="income-row-value" id="last-month-income">0₽</span>
+            </div>
+            <div class="income-row">
+                <span class="income-row-label"><i class="fas fa-briefcase"></i> Всего смен</span>
+                <span class="income-row-value" id="total-shifts-count">0</span>
+            </div>
+            <div class="income-row">
+                <span class="income-row-label"><i class="fas fa-calculator"></i> Средняя смена</span>
+                <span class="income-row-value" id="avg-shift-pay">0₽</span>
+            </div>
+        </div>
+
+        <div class="shift-list" style="margin-top: 16px;">
+            <div class="shift-list-title">
+                <i class="fas fa-history"></i> История доходов
+            </div>
+            <div id="income-history"></div>
+        </div>
+    </div>
+
+    <!-- Profile Tab -->
+    <div class="content" id="tab-profile">
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="profile-name">Мой Профиль</div>
+            <div class="profile-subtitle">Выберите тему оформления</div>
+        </div>
+
+        <div class="themes-section">
+            <div class="section-title">
+                <i class="fas fa-palette"></i> Темы оформления
+            </div>
+            <div class="themes-grid">
+                <div class="theme-card marin active" onclick="selectTheme('marin', this)">
+                    <div class="theme-character">🎭</div>
+                    <div class="theme-name">Марин Китагава</div>
+                    <div class="theme-desc">My Dress-Up Darling</div>
+                </div>
+                <div class="theme-card shinobu" onclick="selectTheme('shinobu', this)">
+                    <div class="theme-character">🦋</div>
+                    <div class="theme-name">Шинобу Кочо</div>
+                    <div class="theme-desc">Demon Slayer</div>
+                </div>
+                <div class="theme-card rei" onclick="selectTheme('rei', this)">
+                    <div class="theme-character">🔷</div>
+                    <div class="theme-name">Аянами Рей</div>
+                    <div class="theme-desc">Evangelion</div>
+                </div>
+                <div class="theme-card flora" onclick="selectTheme('flora', this)">
+                    <div class="theme-character">🌸</div>
+                    <div class="theme-name">Флора</div>
+                    <div class="theme-desc">Winx Club</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="fixed-shifts-section">
+            <div class="section-title">
+                <i class="fas fa-repeat"></i> Фиксированные смены
+            </div>
+            <div id="fixed-shifts-list"></div>
+            <button class="btn-secondary" onclick="openFixedShiftModal()">
+                <i class="fas fa-plus"></i> Добавить шаблон
+            </button>
+        </div>
+    </div>
+
+    <!-- FAB -->
+    <button class="fab" onclick="openAddModal()">
+        <i class="fas fa-plus"></i>
+    </button>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('calendar', this)">
+            <div class="nav-icon"><i class="fas fa-calendar-alt"></i></div>
+            <div class="nav-label">Календарь</div>
+        </div>
+        <div class="nav-item" onclick="switchTab('income', this)">
+            <div class="nav-icon"><i class="fas fa-wallet"></i></div>
+            <div class="nav-label">Доходы</div>
+        </div>
+        <div class="nav-item" onclick="switchTab('profile', this)">
+            <div class="nav-icon"><i class="fas fa-user"></i></div>
+            <div class="nav-label">Профиль</div>
+        </div>
+    </div>
+
+    <!-- Add Shift Modal -->
+    <div class="modal-overlay" id="add-modal" onclick="closeModalOnOverlay(event, 'add-modal')">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title"><i class="fas fa-plus-circle"></i> Добавить смену</div>
+                <button class="modal-close" onclick="closeModal('add-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-calendar"></i> Дата</label>
+                <input type="date" class="form-input" id="shift-date" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-clock"></i> Начало</label>
+                    <input type="time" class="form-input" id="shift-start" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-clock"></i> Конец</label>
+                    <input type="time" class="form-input" id="shift-end" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-coins"></i> Оплата (₽)</label>
+                <input type="number" class="form-input" id="shift-pay" placeholder="3000" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-comment"></i> Комментарий</label>
+                <input type="text" class="form-input" id="shift-comment" placeholder="Дневная смена, перерыв и т.д.">
+            </div>
+
+            <button class="btn-primary" onclick="addShift()">
+                <i class="fas fa-check"></i> Добавить смену
+            </button>
+        </div>
+    </div>
+
+    <!-- Fixed Shift Modal -->
+    <div class="modal-overlay" id="fixed-modal" onclick="closeModalOnOverlay(event, 'fixed-modal')">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title"><i class="fas fa-repeat"></i> Фиксированная смена</div>
+                <button class="modal-close" onclick="closeModal('fixed-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-tag"></i> Название</label>
+                <input type="text" class="form-input" id="fixed-name" placeholder="Дневная смена" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-clock"></i> Начало</label>
+                    <input type="time" class="form-input" id="fixed-start" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-clock"></i> Конец</label>
+                    <input type="time" class="form-input" id="fixed-end" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-coins"></i> Оплата (₽)</label>
+                <input type="number" class="form-input" id="fixed-pay" placeholder="3000" required>
+            </div>
+
+            <button class="btn-primary" onclick="addFixedShift()">
+                <i class="fas fa-save"></i> Сохранить шаблон
+            </button>
+        </div>
+    </div>
+
+    <!-- Comment Modal -->
+    <div class="modal-overlay" id="comment-modal" onclick="closeModalOnOverlay(event, 'comment-modal')">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title"><i class="fas fa-comment-alt"></i> Комментарий</div>
+                <button class="modal-close" onclick="closeModal('comment-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Дата: <span id="comment-date-display"></span></label>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-pen"></i> Текст комментария</label>
+                <input type="text" class="form-input" id="comment-text" placeholder="Введите комментарий...">
+            </div>
+
+            <button class="btn-primary" onclick="saveComment()">
+                <i class="fas fa-check"></i> Сохранить
+            </button>
+            <button class="btn-secondary" onclick="deleteComment()" id="delete-comment-btn" style="display:none;">
+                <i class="fas fa-trash"></i> Удалить комментарий
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // State
+        let shifts = JSON.parse(localStorage.getItem('shifts')) || [];
+        let fixedShifts = JSON.parse(localStorage.getItem('fixedShifts')) || [];
+        let comments = JSON.parse(localStorage.getItem('comments')) || {};
+        let currentDate = new Date();
+        let currentTab = 'calendar';
+        let currentTheme = localStorage.getItem('theme') || 'marin';
+        let selectedDateForComment = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            applyTheme(currentTheme);
+            renderCalendar();
+            renderAllSections();
+            renderFixedShifts();
+            
+            document.getElementById('shift-date').valueAsDate = new Date();
+        });
+
+        // Theme
+        function selectTheme(theme, element) {
+            currentTheme = theme;
+            applyTheme(theme);
+            localStorage.setItem('theme', theme);
+            
+            document.querySelectorAll('.theme-card').forEach(card => card.classList.remove('active'));
+            element.classList.add('active');
+            
+            const themeNames = {
+                'marin': 'Марин Китагава',
+                'shinobu': 'Шинобу Кочо',
+                'rei': 'Аянами Рей',
+                'flora': 'Флора'
+            };
+            
+            showToast(`Тема: ${themeNames[theme]}`);
+        }
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            
+            const themeCards = {
+                'marin': document.querySelector('.theme-card.marin'),
+                'shinobu': document.querySelector('.theme-card.shinobu'),
+                'rei': document.querySelector('.theme-card.rei'),
+                'flora': document.querySelector('.theme-card.flora')
+            };
+            
+            document.querySelectorAll('.theme-card').forEach(card => card.classList.remove('active'));
+            if (themeCards[theme]) {
+                themeCards[theme].classList.add('active');
+            }
+        }
+
+        // Tab Switching
+        function switchTab(tab, navItem) {
+            currentTab = tab;
+            
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            navItem.classList.add('active');
+            
+            document.querySelectorAll('.content').forEach(content => content.classList.remove('active'));
+            document.getElementById(`tab-${tab}`).classList.add('active');
+            
+            if (tab === 'calendar') renderCalendar();
+            else if (tab === 'income') renderIncome();
+            else if (tab === 'profile') renderFixedShifts();
+        }
+
+        // Calendar
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            
+            const monthNames = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 
+                              'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+            document.getElementById('calendar-title').textContent = `${monthNames[month]} ${year}`;
+            
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const daysInMonth = lastDay.getDate();
+            const startingDay = firstDay.getDay() || 7;
+            
+            const calendarDays = document.getElementById('calendar-days');
+            calendarDays.innerHTML = '';
+            
+            for (let i = 1; i < startingDay; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'day empty';
+                calendarDays.appendChild(emptyDay);
+            }
+            
+            const today = new Date();
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayEl = document.createElement('div');
+                dayEl.className = 'day';
+                
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const dayShifts = shifts.filter(s => s.date === dateStr);
+                const hasComment = comments[dateStr] && comments[dateStr].trim() !== '';
+                
+                const isToday = today.getDate() === day && 
+                               today.getMonth() === month && 
+                               today.getFullYear() === year;
+                
+                if (isToday) dayEl.classList.add('today');
+                if (dayShifts.length > 0) dayEl.classList.add('has-shift');
+                if (hasComment) dayEl.classList.add('has-comment');
+                
+                dayEl.innerHTML = `
+                    <div class="day-number">${day}</div>
+                    ${dayShifts.length > 0 ? `<div class="shift-indicator">${dayShifts.length}</div>` : ''}
+                `;
+                
+                dayEl.onclick = () => onDayClick(dateStr);
+                calendarDays.appendChild(dayEl);
+            }
+            
+            const monthShifts = shifts.filter(s => {
+                const sDate = new Date(s.date);
+                return sDate.getMonth() === month && sDate.getFullYear() === year;
+            });
+            
+            const monthIncome = monthShifts.reduce((sum, s) => sum + (parseFloat(s.pay) || 0), 0);
+            
+            document.getElementById('month-shifts').textContent = monthShifts.length;
+            document.getElementById('month-income').textContent = `${monthIncome.toLocaleString()}₽`;
+            
+            renderUpcomingShifts();
+        }
+
+        function onDayClick(dateStr) {
+            selectedDateForComment = dateStr;
+            const date = new Date(dateStr);
+            const dateStrRu = date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+            document.getElementById('comment-date-display').textContent = dateStrRu;
+            
+            const existingComment = comments[dateStr] || '';
+            document.getElementById('comment-text').value = existingComment;
+            
+            const deleteBtn = document.getElementById('delete-comment-btn');
+            deleteBtn.style.display = existingComment ? 'block' : 'none';
+            
+            document.getElementById('comment-modal').classList.add('active');
+        }
+
+        function changeMonth(delta) {
+            currentDate.setMonth(currentDate.getMonth() + delta);
+            renderCalendar();
+        }
+
+        function renderUpcomingShifts() {
+            const container = document.getElementById('upcoming-shifts');
+            const today = new Date().toISOString().split('T')[0];
+            const upcoming = shifts.filter(s => s.date >= today)
+                .sort((a, b) => a.date.localeCompare(b.date))
+                .slice(0, 5);
+            
+            if (upcoming.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon"><i class="fas fa-calendar-times"></i></div>
+                        <div class="empty-text">Нет предстоящих смен</div>
+                    </div>`;
+                return;
+            }
+            
+            container.innerHTML = upcoming.map(shift => {
+                const comment = comments[shift.date] || shift.comment || '';
+                return `
+                <div class="shift-item">
+                    <div class="shift-icon"><i class="fas fa-briefcase"></i></div>
+                    <div class="shift-details">
+                        <div class="shift-time">
+                            <i class="fas fa-clock"></i> ${shift.startTime} - ${shift.endTime}
+                        </div>
+                        <div class="shift-date">
+                            <i class="fas fa-calendar-day"></i> ${formatDate(shift.date)}
+                        </div>
+                        ${comment ? `<div class="shift-comment"><i class="fas fa-comment"></i> ${comment}</div>` : ''}
+                    </div>
+                    <div class="shift-pay">${parseFloat(shift.pay).toLocaleString()}₽</div>
+                </div>`;
+            }).join('');
+        }
+
+        // Income
+        function renderIncome() {
+            const totalIncome = shifts.reduce((sum, s) => sum + (parseFloat(s.pay) || 0), 0);
+            const now = new Date();
+            
+            const currentMonthShifts = shifts.filter(s => {
+                const d = new Date(s.date);
+                return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+            });
+            const currentMonthIncome = currentMonthShifts.reduce((sum, s) => sum + (parseFloat(s.pay) || 0), 0);
+            
+            const lastMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+            const lastMonthShifts = shifts.filter(s => {
+                const d = new Date(s.date);
+                return d.getMonth() === lastMonth.getMonth() && d.getFullYear() === lastMonth.getFullYear();
+            });
+            const lastMonthIncome = lastMonthShifts.reduce((sum, s) => sum + (parseFloat(s.pay) || 0), 0);
+            
+            const avgPay = shifts.length > 0 ? totalIncome / shifts.length : 0;
+            
+            document.getElementById('total-income').textContent = `${totalIncome.toLocaleString()}₽`;
+            document.getElementById('current-month-income').textContent = `${currentMonthIncome.toLocaleString()}₽`;
+            document.getElementById('last-month-income').textContent = `${lastMonthIncome.toLocaleString()}₽`;
+            document.getElementById('total-shifts-count').textContent = shifts.length;
+            document.getElementById('avg-shift-pay').textContent = `${Math.round(avgPay).toLocaleString()}₽`;
+            
+            const container = document.getElementById('income-history');
+            const sorted = [...shifts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10);
+            
+            if (sorted.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon"><i class="fas fa-coins"></i></div>
+                        <div class="empty-text">Нет данных о доходах</div>
+                    </div>`;
+                return;
+            }
+            
+            container.innerHTML = sorted.map(shift => {
+                const comment = comments[shift.date] || shift.comment || '';
+                return `
+                <div class="shift-item">
+                    <div class="shift-icon"><i class="fas fa-wallet"></i></div>
+                    <div class="shift-details">
+                        <div class="shift-time">${formatDate(shift.date)}</div>
+                        <div class="shift-date">
+                            <i class="fas fa-clock"></i> ${shift.startTime} - ${shift.endTime}
+                            ${comment ? `<div class="shift-comment"><i class="fas fa-comment"></i> ${comment}</div>` : ''}
+                        </div>
+                    </div>
+                    <div class="shift-pay">+${parseFloat(shift.pay).toLocaleString()}₽</div>
+                </div>`;
+            }).join('');
+        }
+
+        // Fixed Shifts
+        function renderFixedShifts() {
+            const container = document.getElementById('fixed-shifts-list');
+            
+            if (fixedShifts.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="padding: 20px;">
+                        <div class="empty-text">Нет фиксированных смен</div>
+                    </div>`;
+                return;
+            }
+            
+            container.innerHTML = fixedShifts.map((shift, index) => `
+                <div class="fixed-shift-item" onclick="applyFixedShift(${index})">
+                    <div class="fixed-shift-icon"><i class="fas fa-repeat"></i></div>
+                    <div class="fixed-shift-info">
+                        <div class="fixed-shift-name">${shift.name}</div>
+                        <div class="fixed-shift-time">
+                            <i class="fas fa-clock"></i> ${shift.startTime} - ${shift.endTime}
+                        </div>
+                    </div>
+                    <div class="fixed-shift-pay">${parseFloat(shift.pay).toLocaleString()}₽</div>
+                </div>
+            `).join('');
+        }
+
+        function addFixedShift() {
+            const name = document.getElementById('fixed-name').value.trim();
+            const startTime = document.getElementById('fixed-start').value;
+            const endTime = document.getElementById('fixed-end').value;
+            const pay = document.getElementById('fixed-pay').value;
+            
+            if (!name || !startTime || !endTime || !pay) {
+                showToast('Заполните все поля!');
+                return;
+            }
+            
+            fixedShifts.push({
+                id: Date.now(),
+                name,
+                startTime,
+                endTime,
+                pay: parseFloat(pay)
+            });
+            
+            localStorage.setItem('fixedShifts', JSON.stringify(fixedShifts));
+            renderFixedShifts();
+            closeModal('fixed-modal');
+            showToast('Шаблон сохранен!');
+            
+            document.getElementById('fixed-name').value = '';
+            document.getElementById('fixed-start').value = '';
+            document.getElementById('fixed-end').value = '';
+            document.getElementById('fixed-pay').value = '';
+        }
+
+        function applyFixedShift(index) {
+            const shift = fixedShifts[index];
+            document.getElementById('shift-start').value = shift.startTime;
+            document.getElementById('shift-end').value = shift.endTime;
+            document.getElementById('shift-pay').value = shift.pay;
+            
+            showToast(`Применено: ${shift.name}`);
+            
+            if (currentTab !== 'calendar') {
+                switchTab('calendar', document.querySelector('.nav-item'));
+            }
+            
+            setTimeout(() => {
+                openAddModal();
+            }, 300);
+        }
+
+        function openFixedShifts() {
+            switchTab('profile', document.querySelectorAll('.nav-item')[2]);
+        }
+
+        function openFixedShiftModal() {
+            document.getElementById('fixed-modal').classList.add('active');
+        }
+
+        // Comments
+        function saveComment() {
+            const text = document.getElementById('comment-text').value.trim();
+            
+            if (selectedDateForComment) {
+                if (text) {
+                    comments[selectedDateForComment] = text;
+                    showToast('Комментарий сохранен!');
+                } else {
+                    delete comments[selectedDateForComment];
+                    showToast('Комментарий удален');
+                }
+                
+                localStorage.setItem('comments', JSON.stringify(comments));
+                renderCalendar();
+                closeModal('comment-modal');
+            }
+        }
+
+        function deleteComment() {
+            if (selectedDateForComment) {
+                delete comments[selectedDateForComment];
+                localStorage.setItem('comments', JSON.stringify(comments));
+                renderCalendar();
+                closeModal('comment-modal');
+                showToast('Комментарий удален');
+            }
+        }
+
+        // Modals
+        function openAddModal() {
+            document.getElementById('add-modal').classList.add('active');
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function closeModalOnOverlay(event, modalId) {
+            if (event.target === event.currentTarget) {
+                closeModal(modalId);
+            }
+        }
+
+        // Add Shift
+        function addShift() {
+            const date = document.getElementById('shift-date').value;
+            const startTime = document.getElementById('shift-start').value;
+            const endTime = document.getElementById('shift-end').value;
+            const pay = document.getElementById('shift-pay').value;
+            const comment = document.getElementById('shift-comment').value.trim();
+            
+            if (!date || !startTime || !endTime || !pay) {
+                showToast('Заполните обязательные поля!');
+                return;
+            }
+            
+            const shift = {
+                id: Date.now(),
+                date,
+                startTime,
+                endTime,
+                pay: parseFloat(pay),
+                comment,
+                createdAt: new Date().toISOString()
+            };
+            
+            shifts.push(shift);
+            localStorage.setItem('shifts', JSON.stringify(shifts));
+            
+            if (comment) {
+                comments[date] = comment;
+                localStorage.setItem('comments', JSON.stringify(comments));
+            }
+            
+            renderAllSections();
+            closeModal('add-modal');
+            showToast('Смена добавлена! ✨');
+            
+            document.getElementById('shift-start').value = '';
+            document.getElementById('shift-end').value = '';
+            document.getElementById('shift-pay').value = '';
+            document.getElementById('shift-comment').value = '';
+        }
+
+        function renderAllSections() {
+            renderCalendar();
+            renderIncome();
+        }
+
+        // Utilities
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+    </script>
+</body>
+</html>
